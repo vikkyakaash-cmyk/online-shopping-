@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Fresh Today Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animation.css">
+    <style>
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .offer-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--danger-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .product-info {
+            padding: 16px;
+        }
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        .product-category {
+            font-size: 12px;
+            color: var(--primary-color);
+            background: rgba(34, 197, 94, 0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        .old-price {
+            font-size: 14px;
+            text-decoration: line-through;
+            color: var(--text-light);
+            margin-left: 8px;
+        }
+        .stock-info {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stock-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .stock-indicator.in-stock { background: var(--success-color); }
+        .stock-indicator.low-stock { background: var(--warning-color); }
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 16px 16px;
+        }
+        .product-actions .btn {
+            flex: 1;
+            padding: 8px;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-edit { background: rgba(59, 130, 246, 0.1); color: var(--info-color); }
+        .btn-edit:hover { background: var(--info-color); color: white; }
+        .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+        .btn-delete:hover { background: var(--danger-color); color: white; }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .close-modal {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-leaf"></i> <span class="menu-text">Fresh Today</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <i class="fas fa-home"></i> <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="products.html" class="menu-link">
+                        <i class="fas fa-box-open"></i> <span class="menu-text">Products</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="categories.html" class="menu-link">
+                        <i class="fas fa-tags"></i> <span class="menu-text">Categories</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="orders.html" class="menu-link">
+                        <i class="fas fa-shopping-cart"></i> <span class="menu-text">Orders</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="customers.html" class="menu-link">
+                        <i class="fas fa-users"></i> <span class="menu-text">Customers</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="inventory.html" class="menu-link">
+                        <i class="fas fa-warehouse"></i> <span class="menu-text">Inventory</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="delivery.html" class="menu-link">
+                        <i class="fas fa-truck"></i> <span class="menu-text">Delivery</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="reports.html" class="menu-link">
+                        <i class="fas fa-chart-bar"></i> <span class="menu-text">Reports</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link">
+                        <i class="fas fa-cog"></i> <span class="menu-text">Settings</span>
+                    </a>
+                </li>
+                <li class="menu-item" style="margin-top: auto;">
+                    <a href="../index.html" class="menu-link">
+                        <i class="fas fa-sign-out-alt"></i> <span class="menu-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="nav-left">
+                    <div class="toggle-btn" id="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="date-display" id="current-date" style="font-size: 14px; color: var(--text-light); font-weight: 500;"></div>
+                    <div class="nav-icon" id="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="nav-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="admin-profile" onclick="window.location.href='profile.html'">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Admin">
+                        <div class="admin-info">
+                            <span class="admin-name">John Doe</span>
+                            <span class="admin-role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-wrapper slide-up">
+                <div class="products-header">
+                    <h1 class="page-title" style="margin-bottom: 0;">Products List</h1>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Add New Product</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card delay-1">
+                        <span class="offer-badge">15% OFF</span>
+                        <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=500&q=60" alt="Fresh Tomatoes" class="product-img">
+                        <div class="product-info">
+                            <span class="product-category">Vegetables</span>
+                            <h3 class="product-title">Organic Red Tomatoes</h3>
+                            <div class="product-price-row">
+                                <div>
+                                    <span class="price">₹35</span>
+                                    <span class="old-price">₹45</span>
+                                </div>
+                                <div class="stock-info">
+                                    <span class="stock-indicator in-stock"></span> 120 kg
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card delay-2">
+                        <img src="https://images.unsplash.com/photo-1587049352847-81a56d773c16?auto=format&fit=crop&w=500&q=60" alt="Fresh Cabbage" class="product-img">
+                        <div class="product-info">
+                            <span class="product-category">Vegetables</span>
+                            <h3 class="product-title">Fresh Green Cabbage</h3>
+                            <div class="product-price-row">
+                                <div>
+                                    <span class="price">₹12</span>
+                                </div>
+                                <div class="stock-info">
+                                    <span class="stock-indicator low-stock"></span> 15 kg
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card delay-3">
+                        <span class="offer-badge">10% OFF</span>
+                        <img src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=500&q=60" alt="Pineapple" class="product-img">
+                        <div class="product-info">
+                            <span class="product-category">Fruits</span>
+                            <h3 class="product-title">Sweet Pineapple</h3>
+                            <div class="product-price-row">
+                                <div>
+                                    <span class="price">₹45</span>
+                                    <span class="old-price">₹50</span>
+                                </div>
+                                <div class="stock-info">
+                                    <span class="stock-indicator in-stock"></span> 45 pcs
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card delay-4">
+                        <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=500&q=60" alt="Carrots" class="product-img">
+                        <div class="product-info">
+                            <span class="product-category">Vegetables</span>
+                            <h3 class="product-title">Farm Fresh Carrots</h3>
+                            <div class="product-price-row">
+                                <div>
+                                    <span class="price">₹20</span>
+                                </div>
+                                <div class="stock-info">
+                                    <span class="stock-indicator in-stock"></span> 80 kg
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-edit"><i class="fas fa-pen"></i> Edit</button>
+                            <button class="btn btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Product Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title" style="font-size: 18px; font-weight: 600;">Edit Product</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="prod-name" required class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="prod-category" class="form-control">
+                                <option>Vegetables</option>
+                                <option>Fruits</option>
+                                <option>Dairy</option>
+                                <option>Greens</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="display: flex; gap: 10px;">
+                            <div style="flex: 1;">
+                                <label>Price (₹)</label>
+                                <input type="number" id="prod-price" required class="form-control">
+                            </div>
+                            <div style="flex: 1;">
+                                <label>Old Price (₹)</label>
+                                <input type="number" id="prod-old-price" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock (kg/pcs)</label>
+                            <input type="text" id="prod-stock" required class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline close-modal-btn" style="border: 1px solid var(--border-color); padding: 8px 16px; background: transparent; color: var(--text-color); border-radius: 8px; cursor: pointer;">Cancel</button>
+                    <button class="btn btn-primary" id="save-product-btn" style="padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer;">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/notification.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('product-modal');
+            const closeBtns = document.querySelectorAll('.close-modal, .close-modal-btn');
+            const addBtn = document.querySelector('.btn-primary');
+            const editBtns = document.querySelectorAll('.btn-edit');
+            const saveBtn = document.getElementById('save-product-btn');
+            const modalTitle = document.getElementById('modal-title');
+            
+            let currentEditCard = null;
+
+            // Open Modal for Add
+            addBtn.addEventListener('click', () => {
+                modalTitle.textContent = 'Add New Product';
+                document.getElementById('product-form').reset();
+                currentEditCard = null;
+                modal.classList.add('show');
+            });
+
+            // Open Modal for Edit
+            editBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modalTitle.textContent = 'Edit Product';
+                    currentEditCard = this.closest('.product-card');
+                    
+                    // Populate data
+                    document.getElementById('prod-name').value = currentEditCard.querySelector('.product-title').textContent;
+                    document.getElementById('prod-category').value = currentEditCard.querySelector('.product-category').textContent;
+                    
+                    const priceText = currentEditCard.querySelector('.price').textContent;
+                    document.getElementById('prod-price').value = priceText.replace('₹', '').trim();
+                    
+                    const oldPriceEl = currentEditCard.querySelector('.old-price');
+                    document.getElementById('prod-old-price').value = oldPriceEl ? oldPriceEl.textContent.replace('₹', '').trim() : '';
+                    
+                    const stockText = currentEditCard.querySelector('.stock-info').innerText;
+                    document.getElementById('prod-stock').value = stockText.trim();
+                    
+                    modal.classList.add('show');
+                });
+            });
+
+            // Close Modal
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    modal.classList.remove('show');
+                });
+            });
+
+            // Save Changes
+            saveBtn.addEventListener('click', () => {
+                const name = document.getElementById('prod-name').value;
+                const category = document.getElementById('prod-category').value;
+                const price = document.getElementById('prod-price').value;
+                const oldPrice = document.getElementById('prod-old-price').value;
+                const stock = document.getElementById('prod-stock').value;
+
+                if (!name || !price || !stock) {
+                    alert('Please fill required fields!');
+                    return;
+                }
+
+                if (currentEditCard) {
+                    // Update existing card
+                    currentEditCard.querySelector('.product-title').textContent = name;
+                    currentEditCard.querySelector('.product-category').textContent = category;
+                    currentEditCard.querySelector('.price').textContent = '₹' + price;
+                    
+                    const oldPriceEl = currentEditCard.querySelector('.old-price');
+                    if (oldPrice) {
+                        if (oldPriceEl) {
+                            oldPriceEl.textContent = '₹' + oldPrice;
+                        } else {
+                            // Create old price element
+                            const newOld = document.createElement('span');
+                            newOld.className = 'old-price';
+                            newOld.textContent = '₹' + oldPrice;
+                            currentEditCard.querySelector('.product-price-row div').appendChild(newOld);
+                        }
+                    } else if (oldPriceEl) {
+                        oldPriceEl.remove();
+                    }
+
+                    // Update stock text node safely
+                    const stockInfo = currentEditCard.querySelector('.stock-info');
+                    const indicator = stockInfo.querySelector('.stock-indicator');
+                    stockInfo.innerHTML = '';
+                    stockInfo.appendChild(indicator);
+                    stockInfo.appendChild(document.createTextNode(' ' + stock));
+                    
+                    if (window.showNotification) {
+                        window.showNotification('Success', 'Product updated successfully!', 'success');
+                    } else {
+                        alert('Product updated successfully!');
+                    }
+                } else {
+                    if (window.showNotification) {
+                        window.showNotification('Success', 'Product added successfully!', 'success');
+                    } else {
+                        alert('Product added successfully!');
+                    }
+                }
+                modal.classList.remove('show');
+            });
+            
+            // Delete button
+            const delBtns = document.querySelectorAll('.btn-delete');
+            delBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if(confirm('Are you sure you want to delete this product?')) {
+                        const card = this.closest('.product-card');
+                        card.style.display = 'none';
+                        if (window.showNotification) {
+                            window.showNotification('Deleted', 'Product has been removed', 'danger');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

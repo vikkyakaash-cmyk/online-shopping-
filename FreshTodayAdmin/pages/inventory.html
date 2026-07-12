@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - Fresh Today Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/animation.css">
+    <style>
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+        .progress-good { background: var(--success-color); width: 80%; }
+        .progress-low { background: var(--warning-color); width: 15%; }
+        .progress-out { background: var(--danger-color); width: 0%; }
+        .stock-label {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-leaf"></i> <span class="menu-text">Fresh Today</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <i class="fas fa-home"></i> <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="products.html" class="menu-link">
+                        <i class="fas fa-box-open"></i> <span class="menu-text">Products</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="categories.html" class="menu-link">
+                        <i class="fas fa-tags"></i> <span class="menu-text">Categories</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="orders.html" class="menu-link">
+                        <i class="fas fa-shopping-cart"></i> <span class="menu-text">Orders</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="customers.html" class="menu-link">
+                        <i class="fas fa-users"></i> <span class="menu-text">Customers</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="inventory.html" class="menu-link">
+                        <i class="fas fa-warehouse"></i> <span class="menu-text">Inventory</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="delivery.html" class="menu-link">
+                        <i class="fas fa-truck"></i> <span class="menu-text">Delivery</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="reports.html" class="menu-link">
+                        <i class="fas fa-chart-bar"></i> <span class="menu-text">Reports</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link">
+                        <i class="fas fa-cog"></i> <span class="menu-text">Settings</span>
+                    </a>
+                </li>
+                <li class="menu-item" style="margin-top: auto;">
+                    <a href="../index.html" class="menu-link">
+                        <i class="fas fa-sign-out-alt"></i> <span class="menu-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="nav-left">
+                    <div class="toggle-btn" id="sidebar-toggle"><i class="fas fa-bars"></i></div>
+                    <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search inventory..."></div>
+                </div>
+                <div class="nav-right">
+                    <div class="date-display" id="current-date" style="font-size: 14px; color: var(--text-light); font-weight: 500;"></div>
+                    <div class="nav-icon" id="theme-toggle"><i class="fas fa-moon"></i></div>
+                    <div class="nav-icon"><i class="fas fa-bell"></i></div>
+                    <div class="admin-profile" onclick="window.location.href='profile.html'">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Admin">
+                        <div class="admin-info"><span class="admin-name">John Doe</span><span class="admin-role">Super Admin</span></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper slide-up">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <h1 class="page-title" style="margin: 0;">Inventory Management</h1>
+                    <button class="btn btn-outline"><i class="fas fa-download"></i> Export Stock</button>
+                </div>
+
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>SKU</th>
+                                    <th>Unit Price</th>
+                                    <th style="width: 200px;">Stock Level</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Organic Red Tomatoes</strong></td>
+                                    <td>Vegetables</td>
+                                    <td>VEG-TOM-001</td>
+                                    <td>₹35/kg</td>
+                                    <td>
+                                        <div class="progress-bar-container"><div class="progress-bar progress-good"></div></div>
+                                        <div class="stock-label"><span>120 kg</span><span>150 kg max</span></div>
+                                    </td>
+                                    <td><span class="badge success">In Stock</span></td>
+                                    <td><button class="action-btn edit"><i class="fas fa-pen"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fresh Green Cabbage</strong></td>
+                                    <td>Vegetables</td>
+                                    <td>VEG-CAB-002</td>
+                                    <td>₹12/kg</td>
+                                    <td>
+                                        <div class="progress-bar-container"><div class="progress-bar progress-low"></div></div>
+                                        <div class="stock-label"><span style="color: var(--warning-color); font-weight: 600;">15 kg</span><span>100 kg max</span></div>
+                                    </td>
+                                    <td><span class="badge warning">Low Stock</span></td>
+                                    <td><button class="action-btn edit"><i class="fas fa-pen"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Farm Fresh Carrots</strong></td>
+                                    <td>Vegetables</td>
+                                    <td>VEG-CAR-003</td>
+                                    <td>₹20/kg</td>
+                                    <td>
+                                        <div class="progress-bar-container"><div class="progress-bar progress-out"></div></div>
+                                        <div class="stock-label"><span style="color: var(--danger-color); font-weight: 600;">0 kg</span><span>80 kg max</span></div>
+                                    </td>
+                                    <td><span class="badge danger">Out of Stock</span></td>
+                                    <td><button class="action-btn edit"><i class="fas fa-pen"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../js/script.js"></script>
+    <script src="../js/sidebar.js"></script>
+</body>
+</html>

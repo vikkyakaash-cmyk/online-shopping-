@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Today - Online Grocery</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="app-container">
+        <!-- Top Header -->
+        <header class="app-header glass-effect">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-icon"><i class="fas fa-leaf"></i></div>
+                    <h1 class="brand-name">Fresh Today</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn search-trigger"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn cart-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge pulse-anim">2</span>
+                    </button>
+                    <button class="icon-btn profile-btn"><img src="https://ui-avatars.com/api/?name=User&background=10B981&color=fff&rounded=true" alt="Profile"></button>
+                </div>
+            </div>
+            
+            <div class="delivery-location animate-fade-in">
+                <div class="location-icon-wrapper">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="location-text">
+                    <span class="label">Deliver to <i class="fas fa-chevron-down"></i></span>
+                    <span class="address">Madurai, Tamil Nadu</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- Search Bar -->
+            <div class="search-container animate-slide-up">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search fresh veggies, fruits...">
+                    <div class="search-filter"><i class="fas fa-sliders-h"></i></div>
+                </div>
+            </div>
+
+            <!-- Fresh Vegetables -->
+            <section class="section animate-slide-up" style="animation-delay: 0.1s;">
+                <div class="section-header">
+                    <h2>🥬 Fresh Vegetables</h2>
+                    <a href="#" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="horizontal-scroll hide-scrollbar">
+                    <div class="circle-item">
+                        <div class="circle-img"><img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=150&h=150&fit=crop" alt="Carrot"></div>
+                        <span>Carrot</span>
+                    </div>
+                    <div class="circle-item">
+                        <div class="circle-img"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=150&h=150&fit=crop" alt="Potato"></div>
+                        <span>Potato</span>
+                    </div>
+                    <div class="circle-item">
+                        <div class="circle-img"><img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=150&h=150&fit=crop" alt="Onion"></div>
+                        <span>Onion</span>
+                    </div>
+                    <div class="circle-item">
+                        <div class="circle-img"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=150&h=150&fit=crop" alt="Tomato"></div>
+                        <span>Tomato</span>
+                    </div>
+                    <div class="circle-item">
+                        <div class="circle-img"><img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=150&h=150&fit=crop" alt="Cabbage"></div>
+                        <span>Cabbage</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Offers -->
+            <section class="section animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="section-header">
+                    <h2>🔥 Today's Offers</h2>
+                    <div class="slider-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                <div class="horizontal-scroll hide-scrollbar snap-x">
+                    <div class="offer-card gradient-1 snap-center">
+                        <div class="offer-content">
+                            <span class="offer-tag">Limited Time</span>
+                            <h3>20% OFF</h3>
+                            <p>On all fresh fruits</p>
+                            <button class="offer-btn">Shop Now <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="offer-deco"></div>
+                    </div>
+                    <div class="offer-card gradient-2 snap-center">
+                        <div class="offer-content">
+                            <span class="offer-tag">Combo Deal</span>
+                            <h3>Buy 2 Get 1</h3>
+                            <p>On selected dairy</p>
+                            <button class="offer-btn">Claim Now <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="offer-deco circle"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="section animate-slide-up" style="animation-delay: 0.3s;">
+                <div class="section-header">
+                    <h2>Browse Categories</h2>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card color-1">
+                        <div class="cat-icon-bg">🥬</div>
+                        <span>Vegetables</span>
+                    </div>
+                    <div class="category-card color-2">
+                        <div class="cat-icon-bg">🍎</div>
+                        <span>Fruits</span>
+                    </div>
+                    <div class="category-card color-3">
+                        <div class="cat-icon-bg">🥛</div>
+                        <span>Dairy</span>
+                    </div>
+                    <div class="category-card color-4">
+                        <div class="cat-icon-bg">🌿</div>
+                        <span>Greens</span>
+                    </div>
+                    <div class="category-card color-5">
+                        <div class="cat-icon-bg">🧄</div>
+                        <span>Masala</span>
+                    </div>
+                    <div class="category-card color-6">
+                        <div class="cat-icon-bg">🥚</div>
+                        <span>Eggs</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Sellers -->
+            <section class="section pb-100 animate-slide-up" style="animation-delay: 0.4s;">
+                <div class="section-header">
+                    <h2>⭐ Best Sellers</h2>
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card glass-card">
+                        <button class="fav-btn"><i class="far fa-heart"></i></button>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&h=300&fit=crop" alt="Tomato">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">
+                                <span class="qty">1 kg</span>
+                                <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            </div>
+                            <h3>Country Tomato</h3>
+                            <div class="price-action">
+                                <div class="price-box">
+                                    <span class="price">₹35</span>
+                                </div>
+                                <button class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card glass-card">
+                        <span class="discount-badge">10% OFF</span>
+                        <button class="fav-btn"><i class="far fa-heart"></i></button>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=300&h=300&fit=crop" alt="Fresh Carrot">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">
+                                <span class="qty">1 kg</span>
+                                <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            </div>
+                            <h3>Fresh Ooty Carrot</h3>
+                            <div class="price-action">
+                                <div class="price-box">
+                                    <span class="price">₹45</span>
+                                    <span class="old-price">₹50</span>
+                                </div>
+                                <button class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 3 -->
+                    <div class="product-card glass-card">
+                        <button class="fav-btn"><i class="far fa-heart"></i></button>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?w=300&h=300&fit=crop" alt="Onion">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">
+                                <span class="qty">1 kg</span>
+                                <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                            </div>
+                            <h3>Red Onion</h3>
+                            <div class="price-action">
+                                <div class="price-box">
+                                    <span class="price">₹60</span>
+                                </div>
+                                <button class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product 4 -->
+                    <div class="product-card glass-card">
+                        <button class="fav-btn"><i class="far fa-heart"></i></button>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=300&h=300&fit=crop" alt="Potato">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-meta">
+                                <span class="qty">1 kg</span>
+                                <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                            </div>
+                            <h3>Fresh Potato</h3>
+                            <div class="price-action">
+                                <div class="price-box">
+                                    <span class="price">₹40</span>
+                                </div>
+                                <button class="add-to-cart-btn"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav glass-nav">
+            <a href="#" class="nav-item active">
+                <div class="nav-icon"><i class="fas fa-home"></i></div>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon"><i class="fas fa-border-all"></i></div>
+                <span>Categories</span>
+            </a>
+            <a href="#" class="nav-item cart-nav">
+                <div class="cart-btn-floating pulse-anim">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">2</span>
+                </div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon"><i class="fas fa-clipboard-list"></i></div>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon"><i class="fas fa-user"></i></div>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
